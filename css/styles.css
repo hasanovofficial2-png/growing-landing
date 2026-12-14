@@ -1799,3 +1799,67 @@ body.dark .search-field input {
     border-color: var(--border);
     color: var(--ink)
 }
+
+/* ===== ЛР13: форма обратной связи ===== */
+.contact-form select {
+    border: 1px solid #57546e;
+    border-radius: .7rem;
+    padding: 1rem;
+    background: #302e49;
+    color: white;
+    font: inherit;
+    outline: none
+}
+
+.contact-form select:focus-visible {
+    outline: 2px solid #b6a3ff;
+    outline-offset: 2px
+}
+
+.contact-form .agreement-row {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    font-weight: 600
+}
+
+.contact-form input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 0;
+    margin-top: .15rem;
+    accent-color: #b6a3ff
+}
+
+.char-counter {
+    align-self: flex-end;
+    color: #b9b7ce;
+    font-size: .78rem
+}
+
+.contact-form .invalid {
+    border-color: #ff8a8a
+}
+
+.contact-form .valid {
+    border-color: #7be3a2
+}
+
+.field-error:not(:empty)::before {
+    content: "⚠ "
+}
+
+.contact-form .field-error {
+    min-height: 1.3rem;
+    line-height: 1.3
+}
+
+.contact-section #form-feedback {
+    color: #9be3c7;
+    font-weight: 700;
+    margin: 0
+}
+
+.contact-form textarea {
+    resize: vertical
+}
