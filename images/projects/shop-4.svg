@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Fresh Food">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0e2"/><stop offset="1" stop-color="#ffc9a3"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<rect x="60" y="70" width="680" height="330" rx="22" fill="#fff" opacity=".92"/>
+<circle cx="92" cy="98" r="7" fill="#ff7e7e"/><circle cx="116" cy="98" r="7" fill="#ffd479"/><circle cx="140" cy="98" r="7" fill="#7be3a2"/>
+<rect x="90" y="140" width="165" height="120" rx="14" fill="#ffc9a3"/><rect x="90" y="272" width="110" height="12" rx="6" fill="#e4d6c8"/><rect x="90" y="294" width="60" height="12" rx="6" fill="#b4561f"/><rect x="280" y="140" width="165" height="120" rx="14" fill="#ffc9a3"/><rect x="280" y="272" width="110" height="12" rx="6" fill="#e4d6c8"/><rect x="280" y="294" width="60" height="12" rx="6" fill="#b4561f"/><rect x="470" y="140" width="165" height="120" rx="14" fill="#ffc9a3"/><rect x="470" y="272" width="110" height="12" rx="6" fill="#e4d6c8"/><rect x="470" y="294" width="60" height="12" rx="6" fill="#b4561f"/>
+<text x="60" y="450" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#b4561f">Fresh Food</text>
+</svg>
