@@ -1780,3 +1780,22 @@ body.dark .project-tag {
         width: 100%
     }
 }
+
+/* ===== ЛР13: поиск проектов ===== */
+.search-row {
+    display: flex;
+    align-items: flex-end;
+    gap: .8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem
+}
+
+.search-row .search-field input {
+    width: min(100%, 26rem)
+}
+
+body.dark .search-field input {
+    background: #1e1e3c;
+    border-color: var(--border);
+    color: var(--ink)
+}

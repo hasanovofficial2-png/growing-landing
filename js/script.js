@@ -866,12 +866,19 @@ if (document.querySelector("#developer-name")) {
         return sorted;
     }
 
+    // ============ ЛР13, ЗАДАНИЕ 3. searchProjects(projects, query = "") — поиск по названию ============
+    function searchProjects(projects, query = "") {
+        query = query.trim().toLowerCase();                  // без пробелов по краям и без учёта регистра
+        return projects.filter(project => project.title.toLowerCase().includes(query));
+    }
+
     // ============ ЛР12, ЗАДАНИЕ 13 (часть). Состояние приложения ============
     // ЗАДАНИЕ 15: состояние — выбранная категория, технология, сортировка и лимит карточек.
     let category = "all";
     let technology = "all";
     let sortBy = "default";
     let limit = 4;
+    let query = "";                          // ЛР13: текст поискового запроса
 
     // ============ ЛР12, ЗАДАНИЕ 12. updateCounter(count) ============
     const countElement = document.querySelector("#count");
@@ -892,12 +899,13 @@ if (document.querySelector("#developer-name")) {
 
     // ============ ЛР12, ЗАДАНИЕ 15. updateProjects(): единое обновление ============
     function updateProjects() {
-        const byCategory = filterProjects(projects, category);          // 1) категория
-        const byTechnology = filterByTechnology(byCategory, technology); // 2) технология
-        const sorted = sortProjects(byTechnology, sortBy);              // 3) сортировка
-        renderProjects(sorted, limit);                                  // 4) карточки
-        updateCounter(sorted.length);                                   // 5) счётчик
-        updateEmptyState(sorted);                                       // 6) Empty State и кнопка
+        const searched = searchProjects(projects, query);                // 1) поиск
+        const byCategory = filterProjects(searched, category);          // 2) категория
+        const byTechnology = filterByTechnology(byCategory, technology); // 3) технология
+        const sorted = sortProjects(byTechnology, sortBy);              // 4) сортировка
+        renderProjects(sorted, limit);                                  // 5) карточки
+        updateCounter(sorted.length);                                   // 6) счётчик
+        updateEmptyState(sorted);                                       // 7) Empty State и кнопка
     }
 
     // ============ ЛР12, ЗАДАНИЕ 13. showMore() ============
@@ -931,6 +939,21 @@ if (document.querySelector("#developer-name")) {
     });
 
     showMoreButton.addEventListener("click", showMore);
+
+    // ============ ЛР13, ЗАДАНИЕ 2. Поле поиска ============
+    const searchInput = document.querySelector("#project-search");
+    searchInput.addEventListener("input", () => {
+        query = searchInput.value;                           // что ввёл пользователь
+        limit = 4;                                           // новый запрос — снова четыре карточки
+        updateProjects();
+    });
+    document.querySelector("#clear-search").addEventListener("click", () => {
+        searchInput.value = "";                              // очищаем поле
+        query = "";
+        limit = 4;
+        updateProjects();                                    // обновляем вручную: событие input здесь не срабатывает
+        searchInput.focus();
+    });
 
     updateProjects();                                        // начальный вызов после подключения событий
 }
