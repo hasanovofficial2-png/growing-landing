@@ -969,8 +969,25 @@ if (document.querySelector("#developer-name")) {
     const contactForm = document.querySelector("#contact-form");
     contactForm.addEventListener("submit", (event) => {
         event.preventDefault();                                       // страница не перезагружается
+        formFeedback.textContent = "";
+
+        // ЗАДАНИЕ 13: вызываем ВСЕ шесть проверок отдельно, чтобы ошибки были видны одновременно
+        const nameOk = validateName();
+        const emailOk = validateEmail();
+        const phoneOk = validatePhone();
+        const serviceOk = validateService();
+        const messageOk = validateMessage();
+        const agreementOk = validateAgreement();
+        if (!(nameOk && emailOk && phoneOk && serviceOk && messageOk && agreementOk)) {
+            return;                                                   // при ошибке форму не очищаем
+        }
+
         const data = Object.fromEntries(new FormData(contactForm));   // ключи — это атрибуты name
-        console.log(data);
+        console.log("Данные формы (без сервера):", data);
+        formFeedback.textContent = "Спасибо, " + data.name + "! Сообщение обработано на странице, на сервер оно не отправляется.";
+
+        contactForm.reset();                                          // возвращаем поля к начальным значениям
+        clearFormState();                                             // reset() не убирает ошибки и стили — делаем это сами
     });
 
     // ============ ЛР13: ссылки на поля формы и места для ошибок ============
@@ -1080,4 +1097,17 @@ if (document.querySelector("#developer-name")) {
         previousPhoneDigits = digits;
         phoneInput.value = formatPhone(digits);              // пустое поле остаётся пустым
     });
+
+    // Убираем ошибки, рамки valid/invalid и обнуляем счётчик после успешной отправки
+    function clearFormState() {
+        [nameInput, emailInput, phoneInput, serviceSelect, messageInput, agreementInput].forEach(field => {
+            field.classList.remove("valid", "invalid");
+            field.removeAttribute("aria-invalid");
+        });
+        [nameError, emailError, phoneError, serviceError, messageError, agreementError].forEach(error => {
+            error.textContent = "";
+        });
+        messageCounter.textContent = "0 / 500";
+        previousPhoneDigits = "";
+    }
 }
