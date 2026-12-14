@@ -866,10 +866,14 @@ if (document.querySelector("#developer-name")) {
         return sorted;
     }
 
-    // ============ ЛР13, ЗАДАНИЕ 3. searchProjects(projects, query = "") — поиск по названию ============
+    // ============ ЛР13, ЗАДАНИЯ 3–4. searchProjects(projects, query = "") — поиск по title, description и technologies ============
     function searchProjects(projects, query = "") {
-        query = query.trim().toLowerCase();                  // без пробелов по краям и без учёта регистра
-        return projects.filter(project => project.title.toLowerCase().includes(query));
+        query = query.trim().toLowerCase();                  // " REACT " → "react"; пустой запрос находит всё
+        return projects.filter(project =>
+            project.title.toLowerCase().includes(query) ||
+            project.description.toLowerCase().includes(query) ||
+            project.technologies.some(tech => tech.toLowerCase().includes(query))
+        );
     }
 
     // ============ ЛР12, ЗАДАНИЕ 13 (часть). Состояние приложения ============
