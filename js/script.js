@@ -324,9 +324,9 @@ if (document.querySelector("#developer-name")) {
 
     //  ЗАДАНИЕ 11. Массив объектов developer.services
     developer.services = [
-        { icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой." },
-        { icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
-        { icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
+        { icon: "◈", title: "Лендинги", value: "landing", description: "Современные одностраничные сайты с понятной структурой." },
+        { icon: "▦", title: "Адаптивная вёрстка", value: "responsive", description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
+        { icon: "⌘", title: "Интерактивность", value: "interactive", description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
     ];
     console.log(developer.services[0].title);     // Лендинги
     console.log(developer.services.length);       // 3
@@ -336,7 +336,7 @@ if (document.querySelector("#developer-name")) {
     // push стоит ДО цикла из задания 13, иначе четвёртая карточка не нарисуется.
     developer.services.push({
         icon: "⚙",
-        title: "Веб-приложения",
+        title: "Веб-приложения", value: "webapp",
         description: "Разработка интерактивных веб-приложений."
     });
     console.log("Услуг: " + developer.services.length);   // 4
@@ -513,11 +513,26 @@ if (document.querySelector("#developer-name")) {
         arrow.classList.add("card-arrow");
         arrow.textContent = "↗";
 
-        // исходный порядок: иконка, номер, заголовок, описание, стрелка
+        // ЛР13, ЗАДАНИЕ 14: кнопка «Заказать» выбирает эту услугу в форме
+        const orderButton = document.createElement("button");
+        orderButton.type = "button";
+        orderButton.classList.add("service-order");
+        orderButton.textContent = "Заказать";
+        orderButton.dataset.service = service.value;           // значение совпадает с option.value
+        orderButton.addEventListener("click", () => {
+            const select = document.querySelector("#contact-service");
+            select.value = orderButton.dataset.service;        // выбираем услугу
+            select.dispatchEvent(new Event("change"));         // обновляем проверку поля
+            document.querySelector("#contact-form").scrollIntoView({ behavior: "smooth", block: "start" });
+            document.querySelector("#contact-name").focus({ preventScroll: true });   // фокус на имени
+        });
+
+        // исходный порядок: иконка, номер, заголовок, описание, (кнопка), стрелка
         card.appendChild(icon);
         card.appendChild(number);
         card.appendChild(title);
         card.appendChild(desc);
+        card.appendChild(orderButton);
         card.appendChild(arrow);
 
         return card;                      // готовую карточку отдаёт renderServices
@@ -538,7 +553,7 @@ if (document.querySelector("#developer-name")) {
     if (developer.services.length === 3) {
         developer.services.push({
             icon: "⚙",
-            title: "Веб-приложения",
+            title: "Веб-приложения", value: "webapp",
             description: "Разработка интерактивных веб-приложений."
         });
     }

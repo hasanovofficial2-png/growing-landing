@@ -1863,3 +1863,20 @@ body.dark .search-field input {
 .contact-form textarea {
     resize: vertical
 }
+
+/* ===== ЛР13: кнопка «Заказать» в карточке услуги ===== */
+.service-order {
+    margin-top: 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 10rem;
+    padding: .55rem 1.1rem;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 800;
+    cursor: pointer
+}
+
+.service-order:hover {
+    background: var(--accent);
+    color: white
+}
