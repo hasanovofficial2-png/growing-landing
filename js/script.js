@@ -960,4 +960,16 @@ if (document.querySelector("#developer-name")) {
     });
 
     updateProjects();                                        // начальный вызов после подключения событий
+
+    // =================================================================
+    // ЛАБОРАТОРНАЯ РАБОТА №13 — форма, RegExp, валидация
+    // =================================================================
+
+    // ============ ЛР13, ЗАДАНИЕ 7. Получение данных формы ============
+    const contactForm = document.querySelector("#contact-form");
+    contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();                                       // страница не перезагружается
+        const data = Object.fromEntries(new FormData(contactForm));   // ключи — это атрибуты name
+        console.log(data);
+    });
 }
