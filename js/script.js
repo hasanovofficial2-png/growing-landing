@@ -972,4 +972,112 @@ if (document.querySelector("#developer-name")) {
         const data = Object.fromEntries(new FormData(contactForm));   // ключи — это атрибуты name
         console.log(data);
     });
+
+    // ============ ЛР13: ссылки на поля формы и места для ошибок ============
+    const nameInput = document.querySelector("#contact-name");
+    const emailInput = document.querySelector("#contact-email");
+    const phoneInput = document.querySelector("#contact-phone");
+    const serviceSelect = document.querySelector("#contact-service");
+    const messageInput = document.querySelector("#contact-message");
+    const agreementInput = document.querySelector("#contact-agreement");
+    const nameError = document.querySelector("#name-error");
+    const emailError = document.querySelector("#email-error");
+    const phoneError = document.querySelector("#phone-error");
+    const serviceError = document.querySelector("#service-error");
+    const messageError = document.querySelector("#message-error");
+    const agreementError = document.querySelector("#agreement-error");
+    const messageCounter = document.querySelector("#message-counter");
+    const formFeedback = document.querySelector("#form-feedback");
+
+    // Регулярные выражения
+    const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;      // буквы любого алфавита, между словами пробел или дефис
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;        // учебный формат: что-то@что-то.что-то
+    const phoneRe = /^\+996\d{9}$/;                      // +996 и ровно девять цифр
+
+    // Показывает ошибку под полем и меняет вид поля; возвращает true, если ошибки нет
+    function showResult(input, error, message) {
+        error.textContent = message;
+        input.classList.toggle("invalid", message !== "");
+        input.classList.toggle("valid", message === "");
+        input.setAttribute("aria-invalid", String(message !== ""));
+        return message === "";
+    }
+
+    // ============ ЛР13, ЗАДАНИЕ 8. validateName() ============
+    function validateName() {
+        const value = nameInput.value.trim();
+        const valid = value.length >= 2 && value.length <= 50 && nameRe.test(value);
+        return showResult(nameInput, nameError, valid ? "" : "Введите имя: 2–50 букв, между словами пробел или дефис");
+    }
+
+    // ============ ЛР13, ЗАДАНИЕ 9. validateEmail() ============
+    function validateEmail() {
+        const valid = emailRe.test(emailInput.value.trim());
+        return showResult(emailInput, emailError, valid ? "" : "Введите корректный email, например student@example.com");
+    }
+
+    // ============ ЛР13, ЗАДАНИЕ 10. validatePhone() ============
+    function validatePhone() {
+        const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");   // убираем пробелы, скобки и дефисы
+        const valid = phoneRe.test(phone);
+        return showResult(phoneInput, phoneError, valid ? "" : "Введите номер в формате +996 (700) 123-456");
+    }
+
+    // ============ ЛР13, ЗАДАНИЕ 12. Остальные поля ============
+    function validateService() {
+        return showResult(serviceSelect, serviceError, serviceSelect.value !== "" ? "" : "Выберите услугу");
+    }
+
+    function validateMessage() {
+        const length = messageInput.value.trim().length;
+        const valid = length >= 10 && length <= 500;
+        return showResult(messageInput, messageError, valid ? "" : "Сообщение должно содержать от 10 до 500 символов");
+    }
+
+    function validateAgreement() {
+        return showResult(agreementInput, agreementError, agreementInput.checked ? "" : "Нужно согласие на обработку данных");
+    }
+
+    // Проверка поля, когда пользователь его покинул (blur) или выбрал значение (change)
+    nameInput.addEventListener("blur", validateName);
+    emailInput.addEventListener("blur", validateEmail);
+    phoneInput.addEventListener("blur", validatePhone);
+    serviceSelect.addEventListener("change", validateService);
+    messageInput.addEventListener("blur", validateMessage);
+    agreementInput.addEventListener("change", validateAgreement);
+
+    // Счётчик символов сообщения: фактическая длина от 0 до 500
+    messageInput.addEventListener("input", () => {
+        messageCounter.textContent = messageInput.value.length + " / 500";
+    });
+
+    // ============ ЛР13, ЗАДАНИЕ 11. Маска телефона ============
+    // Из строки берём только цифры; если ввод начинается с кода 996, отделяем его (вставка полного номера)
+    function getNationalDigits(value) {
+        let digits = value.replace(/\D/g, "");
+        if (digits.startsWith("996")) {
+            digits = digits.slice(3);
+        }
+        return digits.slice(0, 9);                           // национальная часть — не больше девяти цифр
+    }
+
+    // Из цифр собираем строку вида +996 (700) 123-456 по мере ввода
+    function formatPhone(digits) {
+        let result = digits ? `+996 (${digits.slice(0, 3)}` : "";
+        if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
+        if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
+        return result;
+    }
+
+    let previousPhoneDigits = "";
+    phoneInput.addEventListener("input", (event) => {
+        let digits = getNationalDigits(phoneInput.value);
+        const isDeleting = event.inputType && event.inputType.startsWith("delete");
+        // Удалили только разделитель (цифры те же) — убираем последнюю цифру, иначе маска вернёт символ обратно
+        if (isDeleting && digits !== "" && digits === previousPhoneDigits) {
+            digits = digits.slice(0, -1);
+        }
+        previousPhoneDigits = digits;
+        phoneInput.value = formatPhone(digits);              // пустое поле остаётся пустым
+    });
 }
