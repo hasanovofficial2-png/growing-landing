@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Обо мне — страница проекта Growing Landing, данные выводятся с помощью JavaScript">
+    <title>Обо мне — Growing Landing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+    <script src="js/about.js" defer></script>
+</head>
+<body>
+<header class="header" id="top">
+    <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle"
+               aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="index.html">Главная</a>
+            <a href="index.html#projects">Проекты</a>
+            <a href="about.html" class="is-active" aria-current="page">Обо мне</a>
+            <a href="index.html#contact">Связь</a>
+        </nav>
+        <a class="header-cta" href="index.html#contact">Обсудить проект<span>↗</span></a>
+    </div>
+</header>
+
+<main class="about-page container">
+
+    <section class="profile-card" aria-labelledby="student-name">
+        <div class="profile-main">
+            <p class="profile-label">ОБО МНЕ</p>
+            <h1 id="student-name">Моё имя</h1>
+            <p class="profile-role" id="student-role">Моя профессия</p>
+            <ul class="profile-meta">
+                <li>📍 <span id="student-city">Город</span></li>
+                <li>📅 <span id="student-age">Возраст</span></li>
+                <li>🎓 Студент: <span id="student-status">—</span></li>
+            </ul>
+            <p class="profile-desc" id="student-desc">Краткое описание появится здесь.</p>
+        </div>
+        <div class="profile-photo">
+            <img src="images/me.jpg" alt="Моё фото">
+        </div>
+    </section>
+
+    <!-- ЗАДАНИЕ 2: статистика -->
+    <section class="about-block" aria-labelledby="stats-title">
+        <h2 id="stats-title">Моя статистика <small>Немного цифр о моём обучении и проектах</small></h2>
+        <div class="mini-stats">
+            <div class="mini-stat mini-blue"><i>📁</i><strong id="stat-total">—</strong><span>Всего проектов</span><small>(завершено + новые)</small></div>
+            <div class="mini-stat mini-green"><i>✅</i><strong id="stat-completed">—</strong><span>Завершено проектов</span></div>
+            <div class="mini-stat mini-purple"><i>📊</i><strong id="stat-average">—</strong><span>В среднем в месяц</span></div>
+            <div class="mini-stat mini-yellow"><i>🗓️</i><strong id="stat-months">—</strong><span>Месяцев обучения</span></div>
+        </div>
+    </section>
+
+    <!-- ЗАДАНИЕ 3: строки -->
+    <section class="about-block" aria-labelledby="info-title">
+        <h2 id="info-title">Информация обо мне</h2>
+        <dl class="info-table">
+            <dt>Имя:</dt><dd id="info-name">—</dd>
+            <dt>Профессия:</dt><dd id="info-role">—</dd>
+            <dt>Город:</dt><dd id="info-city">—</dd>
+            <dt>Возраст:</dt><dd id="info-age">—</dd>
+            <dt>Студент:</dt><dd id="info-status">—</dd>
+            <dt>Представление:</dt><dd id="info-concat">Первое предложение появится здесь.</dd>
+            <dt>Описание:</dt><dd id="info-template">Второе предложение появится здесь.</dd>
+        </dl>
+    </section>
+
+    <!-- ЛР7. ЗАДАНИЕ 1: уровень разработчика -->
+    <section class="about-block" aria-labelledby="level-title">
+        <h2 id="level-title">Мой уровень разработчика</h2>
+        <dl class="info-table result-blue">
+            <dt>Уровень:</dt><dd id="level-name">—</dd>
+            <dt>Возраст:</dt><dd id="level-age">—</dd>
+            <dt>Статус Junior:</dt><dd id="level-junior">—</dd>
+        </dl>
+    </section>
+
+    <!-- ЛР7. ЗАДАНИЕ 2: доступ и скидка -->
+    <section class="about-block" aria-labelledby="price-title">
+        <h2 id="price-title">Доступ и стоимость услуг</h2>
+        <dl class="info-table result-green">
+            <dt>Доступ:</dt><dd id="access-status">—</dd>
+            <dt>Исходная цена:</dt><dd id="price-base">—</dd>
+            <dt>Скидка:</dt><dd id="price-percent">—</dd>
+            <dt>Сумма скидки:</dt><dd id="price-sum">—</dd>
+            <dt>Итоговая стоимость:</dt><dd id="price-final">—</dd>
+        </dl>
+    </section>
+
+    <!-- ЛР7. ЗАДАНИЕ 3: категория проекта (select + switch) -->
+    <section class="about-block" aria-labelledby="category-title">
+        <h2 id="category-title">Выбор категории проекта</h2>
+        <!-- Чтобы проверить другой вариант, поставь selected на нужный option и обнови страницу -->
+        <select id="projectType">
+            <option value="web" selected>Веб-сайт</option>
+            <option value="mobile">Мобильное приложение</option>
+            <option value="game">Игра</option>
+            <option value="design">UX/UI дизайн</option>
+            <option value="other">Другое</option>
+        </select>
+        <dl class="info-table result-purple">
+            <dt>Категория:</dt><dd id="category-name">—</dd>
+            <dt>Описание:</dt><dd id="category-description">—</dd>
+            <dt>Пример:</dt><dd id="category-example">—</dd>
+        </dl>
+    </section>
+
+    <!-- ЛР7. ЗАДАНИЕ 4: итоговая карточка -->
+    <section class="about-block" aria-labelledby="card-title">
+        <h2 id="card-title">Итоговая карточка разработчика</h2>
+        <dl class="info-table result-yellow">
+            <dt>Имя:</dt><dd id="card-name">—</dd>
+            <dt>Возраст:</dt><dd id="card-age">—</dd>
+            <dt>Проектов:</dt><dd id="card-projects">—</dd>
+            <dt>Уровень:</dt><dd id="card-level">—</dd>
+            <dt>Опыт:</dt><dd id="card-experience">—</dd>
+            <dt>Статус Junior:</dt><dd id="card-junior">—</dd>
+            <dt>Категория:</dt><dd id="card-category">—</dd>
+            <dt>Описание:</dt><dd id="card-description">—</dd>
+            <dt>Пример проекта:</dt><dd id="card-example">—</dd>
+            <dt>Доступ:</dt><dd id="card-access">—</dd>
+            <dt>Исходная цена:</dt><dd id="card-price">—</dd>
+            <dt>Скидка:</dt><dd id="card-percent">—</dd>
+            <dt>Сумма скидки:</dt><dd id="card-sum">—</dd>
+            <dt>Итоговая стоимость:</dt><dd id="card-final">—</dd>
+            <dt>Статус проекта:</dt><dd id="card-status">—</dd>
+        </dl>
+    </section>
+
+    <a class="back-button" href="index.html">← На главную</a>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+    </div>
+</footer>
+</body>
+</html>

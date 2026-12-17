@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Travel Kyrgyzstan">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe9ff"/><stop offset="1" stop-color="#c9b8ff"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<rect x="60" y="70" width="680" height="330" rx="22" fill="#fff" opacity=".92"/>
+<circle cx="92" cy="98" r="7" fill="#ff7e7e"/><circle cx="116" cy="98" r="7" fill="#ffd479"/><circle cx="140" cy="98" r="7" fill="#7be3a2"/>
+<rect x="90" y="150" width="300" height="26" rx="13" fill="#6553aa"/><rect x="90" y="196" width="240" height="14" rx="7" fill="#d9d2f0"/><rect x="90" y="222" width="200" height="14" rx="7" fill="#d9d2f0"/><rect x="90" y="262" width="130" height="38" rx="19" fill="#6553aa"/><rect x="450" y="140" width="210" height="170" rx="18" fill="#c9b8ff"/><circle cx="555" cy="225" r="42" fill="#fff" opacity=".8"/>
+<text x="60" y="450" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#6553aa">Travel Kyrgyzstan</text>
+</svg>
