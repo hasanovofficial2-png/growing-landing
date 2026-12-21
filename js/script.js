@@ -591,6 +591,7 @@ if (document.querySelector("#developer-name")) {
     console.log(themeBtn);                // элемент <button>, а не null
 
     // ============ ЛР11, ЗАДАНИЯ 3–5. Тема: click, toggle, иконка и aria ============
+<<<<<<< HEAD
     // ЛР14, задание 3: тема сохраняется в localStorage
     function applyTheme(dark) {
         document.body.classList.toggle("dark", dark);
@@ -605,6 +606,65 @@ if (document.querySelector("#developer-name")) {
         localStorage.setItem("theme", dark ? "dark" : "light");
     });
 
+=======
+    themeBtn.addEventListener("click", (event) => {
+        // ЗАДАНИЕ 3: событие click — выводим тип и элемент, на котором оно произошло
+        console.log(event.type, event.target);
+
+        // ЗАДАНИЕ 4: включаем/выключаем класс dark у body (стили тёмной темы — в styles.css)
+        document.body.classList.toggle("dark");
+
+        // ЗАДАНИЕ 5: синхронизируем иконку и aria-атрибуты с текущей темой
+        if (document.body.classList.contains("dark")) {
+            themeBtn.textContent = "☀";
+            themeBtn.setAttribute("aria-label", "Включить светлую тему");
+            themeBtn.setAttribute("aria-pressed", "true");
+        } else {
+            themeBtn.textContent = "☾";
+            themeBtn.setAttribute("aria-label", "Включить тёмную тему");
+            themeBtn.setAttribute("aria-pressed", "false");
+        }
+    });
+
+    // ============ ЛР11, ЗАДАНИЕ 6. Исследуем FAQ ============
+    const questions = document.querySelectorAll(".faq-question");
+    const faqItems = document.querySelectorAll(".faq-item");
+    console.log("Вопросов в FAQ: " + questions.length);          // 3
+    for (const question of questions) {
+        console.log(question.firstChild.textContent);            // текст вопроса (без значка)
+    }
+
+    // ============ ЛР11, ЗАДАНИЕ 7. HTML FAQ и доступность ============
+    // В index.html каждый вопрос — button внутри .faq-item, у ответов уникальные id
+    // (faq-answer-1, -2, -3), кнопки связаны через aria-controls, aria-expanded="false".
+
+    // ============ ЛР11, ЗАДАНИЯ 8–10. Аккордеон: открыть/закрыть, один ответ, значки ============
+    for (const question of questions) {
+        question.addEventListener("click", () => {
+            // ЗАДАНИЕ 8: ближайший родительский блок вопроса
+            const item = question.closest(".faq-item");
+            const wasOpen = item.classList.contains("active");
+
+            // ЗАДАНИЕ 9: сначала закрываем ВСЕ вопросы (значок + и aria-expanded="false")
+            for (const faqItem of faqItems) {
+                faqItem.classList.remove("active");
+                const faqButton = faqItem.querySelector(".faq-question");
+                faqButton.setAttribute("aria-expanded", "false");
+                faqButton.querySelector(".faq-icon").textContent = "＋";
+            }
+
+            // Если этот вопрос был закрыт — открываем его; если был открыт, он остаётся закрытым
+            if (wasOpen === false) {
+                item.classList.add("active");                                   // ЗАДАНИЕ 8
+                question.setAttribute("aria-expanded", "true");                 // ЗАДАНИЕ 10
+                question.querySelector(".faq-icon").textContent = "−";          // ЗАДАНИЕ 10
+            }
+        });
+    }
+
+    // ============ ЛР11, ЗАДАНИЕ 11. Массив отзывов ============
+    // Отзывы учебные, вымышленные.
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
     const reviews = [
         { text: "Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная работа!", author: "Алина М.", rating: 5, initials: "АМ" },
         { text: "Понятная структура страниц и удобные карточки услуг. Видно, что проект развивается.", author: "Бекзат К.", rating: 4, initials: "БК" },
@@ -647,6 +707,7 @@ if (document.querySelector("#developer-name")) {
     document.querySelector("#next-review").addEventListener("click", nextSlide);
     renderSlide();                        // один раз после инициализации
 
+<<<<<<< HEAD
     // ЛР14, задания 9–10: автопрокрутка с паузой при наведении
     const slider = document.querySelector("#review-card").parentElement;
     let intervalId = null;
@@ -662,6 +723,8 @@ if (document.querySelector("#developer-name")) {
     slider.addEventListener("mouseleave", startSlider);
     startSlider();
 
+=======
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
 
     // =================================================================
     // ЛАБОРАТОРНАЯ РАБОТА №12 — методы массивов и динамическое портфолио
@@ -809,6 +872,7 @@ if (document.querySelector("#developer-name")) {
         body.appendChild(info);
         card.appendChild(image);
         card.appendChild(body);
+<<<<<<< HEAD
 
         // ЛР14, задание 7: сердечко
         const active = favorites.includes(project.id);
@@ -820,6 +884,8 @@ if (document.querySelector("#developer-name")) {
         heart.setAttribute("aria-label", "Избранное: " + project.title);
         heart.addEventListener("click", () => toggleFavorite(project.id));
         card.appendChild(heart);
+=======
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
         return card;                        // возвращаем готовый DOM-элемент
     }
 
@@ -882,6 +948,7 @@ if (document.querySelector("#developer-name")) {
     let limit = 4;
     let query = "";                          // ЛР13: текст поискового запроса
 
+<<<<<<< HEAD
     // ЛР14: чтение JSON с защитой от повреждённых данных
     function readJSON(key, fallback) {
         try {
@@ -917,6 +984,8 @@ if (document.querySelector("#developer-name")) {
         updateProjects();
     });
 
+=======
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
     // ============ ЛР12, ЗАДАНИЕ 12. updateCounter(count) ============
     const countElement = document.querySelector("#count");
 
@@ -939,9 +1008,13 @@ if (document.querySelector("#developer-name")) {
         const searched = searchProjects(projects, query);                // 1) поиск
         const byCategory = filterProjects(searched, category);          // 2) категория
         const byTechnology = filterByTechnology(byCategory, technology); // 3) технология
+<<<<<<< HEAD
         let sorted = sortProjects(byTechnology, sortBy);                // 4) сортировка
         if (onlyFavorites) sorted = sorted.filter(p => favorites.includes(p.id));
         updateFavoritesButton();
+=======
+        const sorted = sortProjects(byTechnology, sortBy);              // 4) сортировка
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
         renderProjects(sorted, limit);                                  // 5) карточки
         updateCounter(sorted.length);                                   // 6) счётчик
         updateEmptyState(sorted);                                       // 7) Empty State и кнопка
@@ -981,6 +1054,7 @@ if (document.querySelector("#developer-name")) {
 
     // ============ ЛР13, ЗАДАНИЕ 2. Поле поиска ============
     const searchInput = document.querySelector("#project-search");
+<<<<<<< HEAD
     // ЛР14, задание 11: Debounce
     function debounce(fn, delay = 300) {
         let timerId;
@@ -995,6 +1069,12 @@ if (document.querySelector("#developer-name")) {
         limit = 4;
         delayedUpdate();                                     // рендер — после паузы
         if (query === "") updateProjects();                  // очистка — сразу
+=======
+    searchInput.addEventListener("input", () => {
+        query = searchInput.value;                           // что ввёл пользователь
+        limit = 4;                                           // новый запрос — снова четыре карточки
+        updateProjects();
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
     });
     document.querySelector("#clear-search").addEventListener("click", () => {
         searchInput.value = "";                              // очищаем поле
@@ -1004,6 +1084,7 @@ if (document.querySelector("#developer-name")) {
         searchInput.focus();
     });
 
+<<<<<<< HEAD
     // ЛР14, задание 4: фильтры
     const techSelect = document.querySelector("#tech");
     const sortSelect = document.querySelector("#sort");
@@ -1032,12 +1113,17 @@ if (document.querySelector("#developer-name")) {
     const restored = JSON.parse(jsonProjects);
     console.log(typeof jsonProjects, restored.length, projects.length);
 
+=======
+    updateProjects();                                        // начальный вызов после подключения событий
+
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
     // =================================================================
     // ЛАБОРАТОРНАЯ РАБОТА №13 — форма, RegExp, валидация
     // =================================================================
 
     // ============ ЛР13, ЗАДАНИЕ 7. Получение данных формы ============
     const contactForm = document.querySelector("#contact-form");
+<<<<<<< HEAD
     // ЛР14, задание 14: состояния интерфейса
     const formStatus = document.querySelector("#form-status");
     const spinner = formStatus.querySelector(".spinner");
@@ -1093,6 +1179,29 @@ if (document.querySelector("#developer-name")) {
             sending = false;
             lockFields(false);
         }
+=======
+    contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();                                       // страница не перезагружается
+        formFeedback.textContent = "";
+
+        // ЗАДАНИЕ 13: вызываем ВСЕ шесть проверок отдельно, чтобы ошибки были видны одновременно
+        const nameOk = validateName();
+        const emailOk = validateEmail();
+        const phoneOk = validatePhone();
+        const serviceOk = validateService();
+        const messageOk = validateMessage();
+        const agreementOk = validateAgreement();
+        if (!(nameOk && emailOk && phoneOk && serviceOk && messageOk && agreementOk)) {
+            return;                                                   // при ошибке форму не очищаем
+        }
+
+        const data = Object.fromEntries(new FormData(contactForm));   // ключи — это атрибуты name
+        console.log("Данные формы (без сервера):", data);
+        formFeedback.textContent = "Спасибо, " + data.name + "! Сообщение обработано на странице, на сервер оно не отправляется.";
+
+        contactForm.reset();                                          // возвращаем поля к начальным значениям
+        clearFormState();                                             // reset() не убирает ошибки и стили — делаем это сами
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
     });
 
     // ============ ЛР13: ссылки на поля формы и места для ошибок ============
@@ -1109,6 +1218,10 @@ if (document.querySelector("#developer-name")) {
     const messageError = document.querySelector("#message-error");
     const agreementError = document.querySelector("#agreement-error");
     const messageCounter = document.querySelector("#message-counter");
+<<<<<<< HEAD
+=======
+    const formFeedback = document.querySelector("#form-feedback");
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
 
     // Регулярные выражения
     const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;      // буквы любого алфавита, между словами пробел или дефис
@@ -1214,6 +1327,7 @@ if (document.querySelector("#developer-name")) {
         messageCounter.textContent = "0 / 500";
         previousPhoneDigits = "";
     }
+<<<<<<< HEAD
 
     // ЛР14, задание 5: черновик сообщения
     messageInput.value = localStorage.getItem("draft") ?? "";
@@ -1226,4 +1340,6 @@ if (document.querySelector("#developer-name")) {
     const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
     sessionStorage.setItem("visits", String(visits));
     document.querySelector("#visit-count").textContent = "Загрузок во вкладке: " + visits;
+=======
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
 }

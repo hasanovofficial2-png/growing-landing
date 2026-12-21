@@ -1880,6 +1880,7 @@ body.dark .search-field input {
     background: var(--accent);
     color: white
 }
+<<<<<<< HEAD
 
 /* ===== ЛР14: избранное и состояния формы ===== */
 [hidden] { display: none !important; }
@@ -1892,3 +1893,5 @@ body.dark .search-field input {
 #form-status.loading { background: #eef2ff; color: #6d28d9; }
 #form-status.success { background: #ecfdf5; color: #15803d; }
 #form-status.error { background: #fef2f2; color: #b91c1c; }
+=======
+>>>>>>> af017ee8bff66306526d439350fa2f9c9c9e7fa0
